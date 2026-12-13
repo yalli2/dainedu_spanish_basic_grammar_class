@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<script src="https://yalli2.github.io/site_main_control/guard.js" data-site="dainedu_spanish_basic_grammar_class" data-speak="off"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기초 스페인어 문법 강의실 | DAINEDU</title>
+<meta name="description" content="다인원격평생교육직업학원(DAINEDU) 「기초 스페인어 문법」 서론+30장 동영상 강의실 (강사 황부연)">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --blue:#2F6FED; --orange:#F28C28; --purple:#8A4FD8; --green:#2DB37A;
+    --ink:#1B1F2A; --sub:#5B6475; --line:#E3E7EF; --bg:#F6F8FC; --card:#FFFFFF;
+    --accent:#E8590C; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;padding:0}
+  body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  button{font:inherit;cursor:pointer}
+  a{color:inherit}
+
+  /* 상단 바 */
+  .top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .top .in{max-width:1280px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none}
+  .dots{display:flex;gap:4px}
+  .dots i{width:9px;height:9px;border-radius:50%;display:block}
+  .brand b{letter-spacing:.14em;font-size:14px}
+  .crumb{color:var(--sub);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .crumb strong{color:var(--ink)}
+  .top .sp{flex:1}
+  .prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub);white-space:nowrap}
+  .prog .bar{width:140px;height:8px;background:#EDF0F5;border-radius:99px;overflow:hidden}
+  .prog .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--accent));width:0;transition:width .4s}
+  .prog b{color:var(--ink)}
+
+  /* 레이아웃 */
+  .main{max-width:1280px;margin:0 auto;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+
+  /* 플레이어 */
+  .stage{background:#0b0d12;border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:16/9;box-shadow:0 8px 30px rgba(20,30,60,.12)}
+  .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .stage .empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#cfd6e4;text-align:center;padding:24px;gap:8px}
+  .stage .empty b{font-size:20px;color:#fff}
+  .nextcard{position:absolute;inset:0;background:rgba(11,13,18,.88);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:20px;z-index:3}
+  .nextcard.show{display:flex}
+  .nextcard small{color:#aab3c5}
+  .nextcard .t{font-size:20px;font-weight:700}
+  .nextcard .cnt{font-size:44px;font-weight:800;color:var(--orange)}
+  .nextcard .row{display:flex;gap:10px}
+  .btn{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+  .btn:hover{border-color:#c9d1df}
+  .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.pri:hover{filter:brightness(1.06)}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+
+  .info{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:14px}
+  .info .meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);margin-bottom:4px}
+  .chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;color:#fff}
+  .info h1{font-size:23px;line-height:1.35;margin:0;letter-spacing:-.01em}
+  .info .es{color:var(--sub);font-style:italic;margin:2px 0 0;font-size:15px}
+  .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  .ctrl .sp{flex:1}
+  .speeds{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+  .speeds button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 8px;font-size:13px;font-weight:600;color:var(--sub)}
+  .speeds button.on{border-color:var(--accent);color:var(--accent);background:#FFF3EB}
+  .tog{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);cursor:pointer;user-select:none}
+  .tog input{accent-color:var(--accent);width:16px;height:16px}
+  .lp{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub)}
+  .lp .bar{flex:1;height:6px;background:#EDF0F5;border-radius:99px;overflow:hidden}
+  .lp .bar span{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+
+  .links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .links a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;font-size:14px}
+  .links a b{display:block;font-size:15px;margin-bottom:2px}
+  .links a small{color:var(--sub)}
+  .links a:hover{border-color:#c9d1df}
+
+  /* 커리큘럼 */
+  .side{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;position:sticky;top:72px;max-height:calc(100vh - 92px);display:flex;flex-direction:column}
+  .side .hd{padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+  .side .hd h2{font-size:17px;margin:0}
+  .side .hd p{margin:2px 0 0;font-size:13px;color:var(--sub)}
+  .side .hd .resume{margin-top:10px;width:100%;justify-content:center}
+  .list{overflow:auto;padding:6px 0}
+  .sec{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.04em;padding:12px 18px 6px}
+  .it{display:flex;gap:12px;align-items:center;padding:10px 18px;cursor:pointer;border-left:3px solid transparent;width:100%;background:none;border-top:0;border-right:0;border-bottom:0;text-align:left;color:inherit}
+  .it:hover{background:#F8FAFD}
+  .it.cur{background:#FFF6EF;border-left-color:var(--accent)}
+  .it .no{flex:none;width:34px;height:34px;border-radius:10px;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .it .tx{flex:1;min-width:0}
+  .it .tt{font-size:14.5px;font-weight:600;line-height:1.35;display:block}
+  .it .sb{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px;margin-top:3px}
+  .it .mini{flex:1;max-width:90px;height:4px;background:#EDF0F5;border-radius:99px;overflow:hidden}
+  .it .mini span{display:block;height:100%;background:var(--green)}
+  .it .st{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #D5DBE6;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+  .it.done .st{background:var(--green);border-color:var(--green)}
+  .it.cur .st{border-color:var(--accent)}
+  .it.cur.done .st{background:var(--green);border-color:var(--green)}
+  .it.na{opacity:.5}
+
+  .foot{max-width:1280px;margin:0 auto;padding:6px 20px 40px;color:var(--sub);font-size:12.5px}
+
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#1B1F2A;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:980px){
+    .main{grid-template-columns:1fr}
+    .side{position:static;max-height:none}
+    .list{max-height:none}
+    .prog .bar{width:80px}
+  }
+  @media (max-width:640px){
+    .main{padding:0 0 20px;gap:12px}
+    .stage{border-radius:0}
+    .info,.side{border-radius:0;border-left:0;border-right:0;margin-top:0}
+    .links{padding:0 12px;grid-template-columns:1fr}
+    .crumb{display:none}
+    .info h1{font-size:19px}
+    .ctrl .btn{padding:8px 11px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./" aria-label="DAINEDU">
+      <span class="dots"><i style="background:var(--blue)"></i><i style="background:var(--orange)"></i><i style="background:var(--purple)"></i><i style="background:var(--green)"></i></span>
+      <b>DAINEDU</b>
+    </a>
+    <div class="crumb">내 강의실 › <strong>기초 스페인어 문법 (31강)</strong></div>
+    <div class="sp"></div>
+    <div class="prog" title="수강 진도">
+      <span>진도 <b id="pDone">0</b>/31</span>
+      <div class="bar"><span id="pBar"></span></div>
+      <b id="pPct">0%</b>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <section>
+    <div class="stage" id="stage">
+      <div class="empty" id="empty"><b>강의를 불러오는 중…</b></div>
+      <div class="nextcard" id="nextcard">
+        <small>강의가 끝났어요 · 다음 강의</small>
+        <div class="t" id="ncTitle"></div>
+        <div class="cnt" id="ncCnt">5</div>
+        <div class="row">
+          <button class="btn pri" id="ncGo">바로 보기 ▶</button>
+          <button class="btn ghost" id="ncStop">취소</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="info">
+      <div class="meta"><span class="chip" id="chip">서론</span><span id="dur"></span><span id="stat"></span></div>
+      <h1 id="title">기초 스페인어 문법</h1>
+      <p class="es" id="es"></p>
+      <div class="lp"><span>이 강의 진도</span><div class="bar"><span id="lpBar"></span></div><b id="lpPct">0%</b></div>
+      <div class="ctrl">
+        <button class="btn" id="prev">◀ 이전 강의</button>
+        <button class="btn pri" id="next">다음 강의 ▶</button>
+        <div class="sp"></div>
+        <div class="speeds" id="speeds">배속</div>
+        <label class="tog"><input type="checkbox" id="auto" checked> 다음 강의 자동 재생</label>
+      </div>
+    </div>
+
+    <div class="links">
+      <a id="lnkLesson" href="https://yalli2.github.io/dainedu_spanish_basic_grammar/ch00.html" target="_blank" rel="noopener"><b>📘 이 장 학습하기</b><small id="lnkSub">교재 학습 사이트 · 연습문제 · 퀴즈</small></a>
+      <a href="https://yalli2.github.io/dainedu_spanish_basic_grammar/ch30.html" target="_blank" rel="noopener"><b>🔁 동사변화 연습장</b><small>현재·과거·미래·명령형 무한 연습</small></a>
+      <a href="mailto:admin@dainedu.net?subject=%EA%B8%B0%EC%B4%88%20%EC%8A%A4%ED%8E%98%EC%9D%B8%EC%96%B4%20%EB%AC%B8%EB%B2%95%20%EA%B0%95%EC%9D%98%20%EC%A7%88%EB%AC%B8"><b>✉️ 질문하기</b><small>admin@dainedu.net</small></a>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="hd">
+      <h2>커리큘럼</h2>
+      <p>서론 + 30장 · 총 <span id="total"></span> · 발음부터 전치사까지</p>
+      <button class="btn pri resume" id="resume" hidden>이어보기</button>
+    </div>
+    <nav class="list" id="list" aria-label="강의 목록"></nav>
+  </aside>
+</main>
+
+<div class="foot">다인원격평생교육직업학원 · DAINEDU · 031-429-0701 · admin@dainedu.net<br>강의 영상의 무단 복제·배포를 금합니다. 진도는 이 기기의 브라우저에 저장됩니다.</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://embed.cloudflarestream.com/embed/sdk.latest.js"></script>
+<script>
+/* ============ 설정: Cloudflare Stream ============ */
+const CF = {
+  customer: '9this6ij50hyju22',   // customer-XXXX.cloudflarestream.com 의 XXXX
+  // 서론=0, 1~30장 순서대로 영상 ID (32자리)
+  uids: {
+    0:'28e736ce79a7a3c4688a44d6bc60f2b9',
+    1:'a72af4b5e3ea4fbd8ea087fdeefbfc84',
+    2:'10d444a097a1002d649cb9cb2250ebc1',
+    3:'024ee201d4b3adcd467999e870defe27',
+    4:'2515ace68755b325ed3a642be566186c',
+    5:'9e83241d555517bb589f66495a608fa9',
+    6:'b3d829e9148a45c92c796e2235e0cbaf',
+    7:'1ac4bd61369f3cec8607798b27d8829f',
+    8:'d5ebb5b21ab9f545aaee7dc41c6fef05',
+    9:'8ad104444fc46f4913fecca30fa6fe09',
+    10:'ab5eae3848b50206e0d501ecb4da443a',
+    11:'7cd0fdec032f7b8a386020077a5970e3',
+    12:'8c8bac4c702b5588d1adddbbb30ee485',
+    13:'5be9093522444d77d063de04e4a86a44',
+    14:'fba3708fefdf21c045cf3e733a0b8474',
+    15:'4d00a93effb9014c08012523cb8d132f',
+    16:'60bfbc3587315fb3e4b0f0044b38b570',
+    17:'fd4fb84b361a51feb9992934b4d77210',
+    18:'9a90f6f98a673618b86812b7f034fb08',
+    19:'7f29d125461f2cdfa4c8659bfb58a265',
+    20:'d1f83107e636514380d4017dbc769093',
+    21:'b85b0cae5671a6cd8847f0f1a37e60c9',
+    22:'74428c2246e0f5e7e40de482ac451acb',
+    23:'fa8388f340779fb6e79def006c9311d0',
+    24:'2073d0ca415d0d83a1bad56ac4956574',
+    25:'89538e7dfe3ad628a39dfd26e3ceb8ee',
+    26:'5372da9c98a2e67a11931a1aab6ace1f',
+    27:'05c0f383af73d6981ac1ecf5e2436585',
+    28:'4791b538242b354c3a981fd31910d9b9',
+    29:'ed60f82623f6a26a22586c8b5c02122e',
+    30:'7cb3071d084a5aa0d04ebe306179ad2f'
+  }
+};
+
+/* ============ 강의 목록 ============ */
+const L = [
+ [0,"스페인어의 이해","Introducción","#2F6FED",691],
+ [1,"발음 및 강세","Pronunciación y acento","#2F6FED",751],
+ [2,"숫자 및 달력","Números y calendario","#2F6FED",731],
+ [3,"시간 읽기","La hora","#2F6FED",549],
+ [4,"스페인어 기본표현","Expresiones básicas","#2F6FED",989],
+ [5,"명사 – 성과 수","Sustantivo: género y número","#F28C28",805],
+ [6,"관사","Artículos","#F28C28",559],
+ [7,"형용사","Adjetivos","#F28C28",722],
+ [8,"동사 I – Ser & Estar","Ser y Estar","#F28C28",629],
+ [9,"동사 II – 규칙동사","Verbos regulares","#F28C28",517],
+ [10,"동사 III – 불규칙동사","Verbos irregulares","#F28C28",658],
+ [11,"의문문과 감탄문","Interrogativos y exclamativos","#F28C28",674],
+ [12,"비교급과 최상급","Comparativos y superlativos","#F28C28",552],
+ [13,"직설법 과거","Pretérito indefinido","#8A4FD8",640],
+ [14,"불완료 과거","Pretérito imperfecto","#8A4FD8",515],
+ [15,"직설법 과거 vs 불완료 과거","Indefinido vs. imperfecto","#8A4FD8",526],
+ [16,"현재완료시제","Pretérito perfecto","#8A4FD8",535],
+ [17,"현재완료 vs 직설법 과거","Perfecto vs. indefinido","#8A4FD8",434],
+ [18,"미래시제","Futuro","#8A4FD8",613],
+ [19,"현재분사","Gerundio","#8A4FD8",512],
+ [20,"규칙동사의 명령형","Imperativo regular","#2DB37A",580],
+ [21,"불규칙동사의 명령형","Imperativo irregular","#2DB37A",816],
+ [22,"동사의 관용표현","Perífrasis verbales","#2DB37A",715],
+ [23,"부사","Adverbios","#0e7490",1382],
+ [24,"접속사","Conjunciones","#0e7490",527],
+ [25,"전치사 – 시간","Preposiciones de tiempo","#0e7490",519],
+ [26,"전치사 – 움직임·방향","Preposiciones de movimiento","#0e7490",484],
+ [27,"전치사 – 위치","Preposiciones de lugar","#0e7490",537],
+ [28,"전치사 – a, de, en","Preposiciones a, de, en","#0e7490",537],
+ [29,"전치사 – para, por, con, sin, contra","Para, por, con, sin, contra","#0e7490",629],
+ [30,"참고자료 & 동사변화 연습장","Recursos y práctica de verbos","#be185d",637]
+].map(([n,t,es,c,d])=>({n,t,es,c,d}));
+const SECTIONS = {0:'PARTE 1 · 입문', 5:'PARTE 2 · 품사의 기초', 13:'PARTE 3 · 동사의 시제', 20:'PARTE 4 · 명령형과 관용표현', 23:'PARTE 5 · 부사·접속사·전치사', 30:'PARTE 6 · 참고자료 & 연습장'};
+const FIRST = 0, LAST = 30;
+const lab = (n) => n === 0 ? '서론' : n + '장';
+const pad = (n) => String(n).padStart(2, '0');
+
+/* ============ 저장소 ============ */
+const KEY = 'dainedu_spanish_basic_grammar_class_v1';
+const store = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
+store.p = store.p || {};            // n -> {pos, max, done}
+store.speed = store.speed || 1;
+store.auto = store.auto !== false;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+
+/* ============ 도우미 ============ */
+const $ = (s) => document.querySelector(s);
+const fmt = (s) => { s = Math.round(s); const m = Math.floor(s / 60), r = s % 60; return m + '분' + (r ? ' ' + r + '초' : ''); };
+const fmtClock = (s) => { s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const pctOf = (n) => { const p = store.p[n]; if (!p) return 0; if (p.done) return 100; return Math.min(99, Math.round((p.max || 0) / L[n].d * 100)); };
+let toastT; const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); };
+const hasVideo = (n) => !!(CF.customer && CF.uids[n]);
+
+/* ============ 목록 ============ */
+function renderList() {
+  const box = $('#list'); box.innerHTML = '';
+  L.forEach((x) => {
+    if (SECTIONS[x.n]) { const s = document.createElement('div'); s.className = 'sec'; s.textContent = SECTIONS[x.n]; box.appendChild(s); }
+    const pc = pctOf(x.n), done = !!(store.p[x.n] && store.p[x.n].done);
+    const b = document.createElement('button');
+    b.className = 'it' + (x.n === cur ? ' cur' : '') + (done ? ' done' : '') + (hasVideo(x.n) ? '' : ' na');
+    b.dataset.n = x.n;
+    b.innerHTML = `<span class="no" style="background:${x.c}${x.n === 0 ? ';font-size:12px' : ''}">${x.n === 0 ? '서론' : x.n}</span>
+      <span class="tx"><span class="tt"></span>
+        <span class="sb"><span>${fmtClock(x.d)}</span>${pc > 0 && !done ? `<span class="mini"><span style="width:${pc}%"></span></span><span>${pc}%</span>` : ''}${done ? '<span>수강 완료</span>' : ''}${hasVideo(x.n) ? '' : '<span>준비 중</span>'}</span></span>
+      <span class="st">${done ? '✓' : ''}</span>`;
+    b.querySelector('.tt').textContent = x.t;
+    b.onclick = () => go(x.n, true);
+    box.appendChild(b);
+  });
+  const doneN = L.filter((x) => store.p[x.n] && store.p[x.n].done).length;
+  $('#pDone').textContent = doneN;
+  const overall = Math.round(L.reduce((a, x) => a + pctOf(x.n), 0) / L.length);
+  $('#pPct').textContent = overall + '%';
+  $('#pBar').style.width = overall + '%';
+}
+
+/* ============ 플레이어 ============ */
+let cur = 0, player = null, lastSaved = 0, ncTimer = null;
+
+function go(n, play) {
+  n = Math.max(FIRST, Math.min(LAST, n));
+  cur = n; store.last = n; save();
+  hideNext();
+  const x = L[n];
+  history.replaceState(null, '', '#' + n);
+  document.title = `${lab(n)} ${x.t} | 기초 스페인어 문법 강의실`;
+  $('#chip').textContent = lab(n); $('#chip').style.background = x.c;
+  $('#dur').textContent = '· ' + fmt(x.d);
+  $('#title').textContent = x.t; $('#es').textContent = x.es;
+  $('#prev').disabled = n === FIRST;
+  $('#lnkLesson').href = `https://yalli2.github.io/dainedu_spanish_basic_grammar/ch${pad(n)}.html`;
+  $('#lnkSub').textContent = `${lab(n)} 본문 · 연습문제 · 퀴즈`;
+  $('#next').disabled = n === LAST;
+  $('#next').textContent = n === LAST ? '마지막 강의' : '다음 강의 ▶';
+  updLecture();
+  renderList();
+  const it = document.querySelector(`.it[data-n="${n}"]`);
+  if (it && window.innerWidth > 980) it.scrollIntoView({ block: 'nearest' });
+
+  const stage = $('#stage');
+  stage.querySelectorAll('iframe').forEach((f) => f.remove());
+  player = null;
+  if (!hasVideo(n)) {
+    $('#empty').innerHTML = '<b>강의 영상 준비 중입니다</b><span>곧 열릴 예정이에요. 다른 강의를 먼저 들어 보세요.</span>';
+    $('#empty').style.display = 'flex';
+    return;
+  }
+  $('#empty').style.display = 'none';
+  const p = store.p[n] || {};
+  const start = p.pos && !p.done && p.pos < x.d - 15 ? Math.max(0, Math.floor(p.pos) - 3) : 0;
+  const base = `https://customer-${CF.customer}.cloudflarestream.com/${CF.uids[n]}`;
+  const q = new URLSearchParams({ preload: 'auto', letterboxColor: 'transparent', primaryColor: '#E8590C',
+    poster: base + '/thumbnails/thumbnail.jpg?time=3s&height=720' });
+  if (start) q.set('startTime', start + 's');
+  if (play) q.set('autoplay', 'true');
+  const f = document.createElement('iframe');
+  f.src = `${base}/iframe?${q}`;
+  f.allow = 'accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  f.title = `${lab(n)} ${x.t}`;
+  stage.prepend(f);
+  if (start) toast(`지난번에 보던 ${fmtClock(start)}부터 이어서 재생해요`);
+  try {
+    player = Stream(f);
+    player.addEventListener('loadedmetadata', () => { try { player.playbackRate = store.speed; } catch (e) {} });
+    player.addEventListener('play', () => { try { if (player.playbackRate !== store.speed) player.playbackRate = store.speed; } catch (e) {} });
+    player.addEventListener('timeupdate', onTime);
+    player.addEventListener('pause', () => persist(true));
+    player.addEventListener('ended', onEnded);
+  } catch (e) { /* SDK 없이도 재생은 됨 */ }
+}
+
+function onTime() {
+  if (!player) return;
+  const t = player.currentTime || 0, d = player.duration || L[cur].d;
+  const p = store.p[cur] = store.p[cur] || {};
+  p.pos = t;
+  if (t > (p.max || 0) && t - (p.max || 0) < 30) p.max = t;           // 건너뛴 구간은 진도에 넣지 않음
+  else if (!p.max && t < 30) p.max = t;
+  if (!p.done && (p.max || 0) >= d * 0.9) { p.done = true; persist(true); renderList(); toast(`${lab(cur)} 수강 완료! 🎉`); }
+  updLecture();
+  if (Date.now() - lastSaved > 5000) persist(false);
+}
+function persist(force) { lastSaved = Date.now(); save(); if (force) renderList(); }
+function updLecture() {
+  const pc = pctOf(cur);
+  $('#lpBar').style.width = pc + '%'; $('#lpPct').textContent = pc + '%';
+  $('#stat').textContent = store.p[cur] && store.p[cur].done ? '· ✓ 수강 완료' : '';
+}
+function onEnded() {
+  const p = store.p[cur] = store.p[cur] || {};
+  if (!p.done) { p.done = true; toast(`${lab(cur)} 수강 완료! 🎉`); }
+  p.pos = 0; persist(true); updLecture();
+  if (cur < LAST && store.auto) showNext();
+  else if (cur === LAST) toast('기초 스페인어 문법 31강을 모두 들으셨어요. ¡Enhorabuena!');
+}
+function showNext() {
+  const nx = L[cur + 1]; let c = 5;
+  $('#ncTitle').textContent = `${lab(nx.n)} ${nx.t}`; $('#ncCnt').textContent = c;
+  $('#nextcard').classList.add('show');
+  ncTimer = setInterval(() => { c--; $('#ncCnt').textContent = c; if (c <= 0) { hideNext(); go(cur + 1, true); } }, 1000);
+}
+function hideNext() { clearInterval(ncTimer); $('#nextcard').classList.remove('show'); }
+
+/* ============ 조작 ============ */
+$('#prev').onclick = () => go(cur - 1, true);
+$('#next').onclick = () => go(cur + 1, true);
+$('#ncGo').onclick = () => { hideNext(); go(cur + 1, true); };
+$('#ncStop').onclick = hideNext;
+$('#auto').checked = store.auto;
+$('#auto').onchange = (e) => { store.auto = e.target.checked; save(); };
+[0.8, 1, 1.2, 1.5, 2].forEach((s) => {
+  const b = document.createElement('button'); b.textContent = s + 'x'; b.className = s === store.speed ? 'on' : '';
+  b.onclick = () => { store.speed = s; save(); document.querySelectorAll('#speeds button').forEach((o) => o.classList.toggle('on', o === b)); try { if (player) player.playbackRate = s; } catch (e) {} toast(`배속 ${s}x`); };
+  $('#speeds').appendChild(b);
+});
+$('#total').textContent = (() => { const s = L.reduce((a, x) => a + x.d, 0); return Math.floor(s / 3600) + '시간 ' + Math.round(s % 3600 / 60) + '분'; })();
+window.addEventListener('beforeunload', () => save());
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+
+/* ============ 시작 ============ */
+(() => {
+  const h = parseInt(location.hash.slice(1), 10);
+  const ok = (v) => Number.isInteger(v) && v >= FIRST && v <= LAST;
+  const start = ok(h) ? h : (ok(store.last) ? store.last : FIRST);
+  if (ok(store.last) && store.last > FIRST && !ok(h)) {
+    const r = $('#resume'); r.hidden = false; r.textContent = `▶ ${lab(store.last)} 이어보기`;
+    r.onclick = () => go(store.last, true);
+  }
+  go(start, false);
+})();
+</script>
+</body>
+</html>
